@@ -9,7 +9,7 @@
 #
 #      https://www.apache.org/licenses/LICENSE-2.0
 #
-# Unless required by applicable law or agreed to in writing, software
+# Unless required by law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
@@ -42,9 +42,10 @@ done
 
 APP_NAME=$(basename "$app_path")
 APP_BASE_NAME=${APP_NAME%.sh}
+APP_HOME=$(cd "$(dirname "$app_path")/.." >/dev/null 2>&1 && pwd)
 
 # Add default JVM options here. You can also use JAVA_OPTS and GRADLE_OPTS to pass JVM options to this script.
-DEFAULT_JVM_OPTS='"\"-Xmx64m\" \"-Xms64m\""
+DEFAULT_JVM_OPTS="-Xmx64m -Xms64m"
 
 # Use the maximum available, or set MAX_FD != -1 to use that value.
 MAX_FD=maximum
@@ -72,7 +73,7 @@ case "$(uname)" in
     NONSTOP* )        nonstop=true ;;
 esac
 
-CLASSPATH=$APP_DIR/gradle/wrapper/gradle-wrapper.jar
+CLASSPATH=$APP_HOME/gradle/wrapper/gradle-wrapper.jar
 
 # Determine the Java command to use to start the JVM.
 if [ -n "$JAVA_HOME" ] ; then
@@ -90,6 +91,6 @@ fi
 
 exec "$JAVACMD" \
     "-Dorg.gradle.appname=$APP_BASE_NAME" \
-    -classpath "$CLASS_PATH" \
+    -classpath "$CLASSPATH" \
     org.gradle.wrapper.GradleWrapperMain \
     "$@"
