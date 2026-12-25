@@ -1,0 +1,52 @@
+package com.yourname.skipselfie
+
+import android.accessibilityservice.AccessibilityService
+import android.util.Log
+import android.view.accessibility.AccessibilityNodeInfo
+import android.content.Intent
+
+class SelfieSkipperService : AccessibilityService() {
+
+    companion object {
+        private const val TAG = "SelfieSkipper"
+        private const val BUTTON_TEXT = "I'M READY"
+    }
+
+    override fun onInterrupt() {
+        Log.d(TAG, "Service interrupted")
+    }
+
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        // نتجاهل الأحداث إذا لم يكن هناك محتوى جديد
+        if (event == null || event.source == null) return
+
+        // البحث في شجرة العناصر الحالية
+        val rootNode = event.source ?: return
+        findAndClickButton(rootNode)
+    }
+
+    private fun findAndClickButton(node: AccessibilityNodeInfo) {
+        // التحقق من النص
+        if (node.text?.toString() == BUTTON_TEXT) {
+            Log.d(TAG, "Found button! Clicking...")
+            
+            // محاولة النقر المباشر
+            node.performAction(AccessibilityNodeInfo.ACTION_CLICK)
+            return
+        }
+
+        // التكرار على الأطفال (الأبناء في شجرة الواجهة)
+        for (i in 0 until node.childCount) {
+            node.getChild(i)?.let { child ->
+                findAndClickButton(child)
+                // تنظيف المرجع لتوفير الذاكرة
+                child.recycle() 
+            }
+        }
+    }
+
+    override fun onServiceConnected() {
+        super.onServiceConnected()
+        Log.i(TAG, "Service connected and ready to skip selfies!")
+    }
+}
