@@ -1,0 +1,51 @@
+package com.yourname.skipselfie // تأكد من تغيير اسم الحزمة ليتطابق مع مشروعك
+
+import android.accessibilityservice.AccessibilityService
+import android.util.Log
+import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityNodeInfo
+
+class SelfieSkipperService : AccessibilityService() {
+
+    companion object {
+        private const val TAG = "SelfieSkipper"
+        // النص الظاهر على الزر في تطبيق السلفي
+        private const val TARGET_TEXT = "I'M READY" 
+    }
+
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        if (event == null || event.source == null) return
+        
+        // البحث عن الزر في شجرة الواجهة الحالية
+        findAndClickTarget(event.source!!)
+    }
+
+    private fun findAndClickTarget(node: AccessibilityNodeInfo) {
+        val text = node.text?.toString()
+        
+        // إذا وجدنا النص المستهدف، نقوم بالنقر عليه
+        if (text == TARGET_TEXT) {
+            Log.d(TAG, "Button found! Clicking...")
+            performAction(AccessibilityNodeInfo.ACTION_CLICK)
+            return
+        }
+
+        // التكرار على جميع العناصر الفرعية للبحث عن الزر
+        for (i in 0 until node.childCount) {
+            val child = node.getChild(i)
+            if (child != null) {
+                findAndClickTarget(child)
+                child.recycle()
+            }
+        }
+    }
+
+    override fun onInterrupt() {
+        Log.w(TAG, "Service interrupted")
+    }
+
+    override fun onServiceConnected() {
+        super.onServiceConnected()
+        Log.i(TAG, "Service connected and watching the screen.")
+    }
+}
