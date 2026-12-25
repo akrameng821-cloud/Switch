@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace 'com.example.yourapp' // استبدل هذا باسم الحزمة الخاص بك (مثل com.example.switchskipper)
+    namespace 'com.example.yourapp' // استبدله باسم حزمته الخاص بك
     compileSdk 34
 
     defaultConfig {
