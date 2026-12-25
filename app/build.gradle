@@ -8,26 +8,28 @@ android {
     compileSdk 34
 
     defaultConfig {
-    // ...
-    vectorDrawables.useSupportLibrary = true
-}
-    {
         applicationId "com.switch.skipselfie"
         minSdk 21
         targetSdk 34
         versionCode 1
         versionName "1.0"
+        
+        // إضافة هذه السطر قد يساعد في تجنب مشاكل التوافق إذا كنت تستخدم مكتبات قديمة
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
             minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
+    
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_11
         targetCompatibility JavaVersion.VERSION_11
     }
+    
     kotlinOptions {
         jvmTarget = '11'
     }
@@ -36,4 +38,5 @@ android {
 dependencies {
     implementation 'androidx.core:core-ktx:1.12.0'
     implementation 'androidx.appcompat:appcompat:1.6.1'
+    // أضف أي مكتبات أخرى تحتاجها هنا
 }
